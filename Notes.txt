@@ -1,0 +1,58 @@
+1) What is Angular?
+Angular is a TypeScript-based framework for building web applications. It helps create dynamic,
+single-page apps (SPAs) with reusable components and built-in tools for routing, forms, HTTP, etc.
+
+2) What is Angular CLI?
+   Angular CLI (Command Line Interface) is a tool to create, build, and manage Angular projects using simple commands. It automates setup, builds, testing, and more.
+    Prerequisites:
+    Node.js and npm must be installed => node -v
+    Check if npm is installed: => npm -v
+
+    npm install -g @angular/cli      [Install angular]
+    ng new my-app                    [Create new app]
+    cd my-app , npm start
+   
+3) How Angular Runs Behind the Scenes
+ Written in TypeScript
+ → Angular code is written using TypeScript (superset of JavaScript).
+
+ Compilation
+ → The Angular CLI uses the Angular Compiler (AOT or JIT) to convert TypeScript to JavaScript.
+
+ Bundling
+ → Webpack (used by Angular CLI) bundles the JavaScript, HTML, and CSS into optimized files.
+
+ Running in Browser
+ → The final JavaScript code is served and runs in the browser, like any normal JS app.
+
+4) Components in Angular:
+   Component is the building block of an Angular app. Each component controls a part of the UI.
+
+  Class – holds logic (written in TypeScript)
+  Template – defines HTML structure
+  Style – CSS/SCSS for design
+  Metadata – defined with @Component decorator
+
+ Example:
+ @Component({
+  selector: 'app-hello', ==> Identify component name
+  standalone: true,      ==> Used to make the component independent of any NgModule, can use/import this component directly without declaring it in a module. Agular > 14 version
+  imports: [CommonModule, FormsModule],   ==> Only used when standalone: true is set. import other components, directives, or Angular features
+  templateUrl: './hello.component.html',  ==> Points to the external HTML file for this component.
+  styleUrls: ['./hello.component.css']    ==> Points to the external CSS file for this component.
+ }) 
+ export class HelloComponent { }
+
+5) Components Tree, Register new Component into parent:
+   For example:
+   I created a new component <app-header></app-header>,HeaderComponent
+   Angular NOT SCANNING and we need to add it as dependancy into parent component (in my Case AppComponent -> app.component.ts)
+   Also in in app.component.html (default) inlude my custom component => <app-component></app-component> in order to render the html + logic
+   Add as dependacy:
+     import { HeaderComponent } from './header.component';
+     @Component({
+     ......
+     standalone: true,
+     imports: [HeaderComponent ]
+     .......
+   
