@@ -55,4 +55,29 @@ single-page apps (SPAs) with reusable components and built-in tools for routing,
      standalone: true,
      imports: [HeaderComponent ]
      .......
-   
+
+6) Easy component creation using angilar CLI:
+   command: ng generate component my-component -> [This create for us folder all requared files]
+
+7) Defining a Variable in Angular Component and Using It in HTML. Variable defined in the class are available in the HTML representation!
+   Step 1: Define Variable in Component Class:
+
+   export class HelloComponent {
+   name: string = 'Angular Learner';}
+
+   Step 2: Use Variable in HTML Template
+   <p>Welcome, {{ name }}!</p>
+
+8) TypeSctipt Support ENCAPSULATION By default is piublic [public, private, protected, default]
+
+9) Property Binding in Angular. Binds a component variable to an HTML element's property
+   Syntax: [property]="variable"
+
+   export class HelloComponent {
+     imageUrl = 'https://example.com/image.png';
+   }
+
+   * html file -> <img [src]="imageUrl" />
+
+10) Outputting Computed Values in Template: 
+    For example when have a method like: ==>   return `${this.firstName} ${this.lastName}`;   ==>   In HTML: <p>Hello, {{ fullName }}</p> 
