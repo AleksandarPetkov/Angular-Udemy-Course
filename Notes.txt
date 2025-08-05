@@ -79,5 +79,51 @@ single-page apps (SPAs) with reusable components and built-in tools for routing,
 
    * html file -> <img [src]="imageUrl" />
 
+   ** Other examples with both variable declarations:
+      <div>
+      <button>
+        <img [src]="'assets/users/' + selectedUser.avatar", [alt]="selectedUser.name">     ==> Variant 1
+        <span>{{ selectedUser.name }}</span>   ==> Variant 2
+      </button>
+     </div>
+
 10) Outputting Computed Values in Template: 
-    For example when have a method like: ==>   return `${this.firstName} ${this.lastName}`;   ==>   In HTML: <p>Hello, {{ fullName }}</p> 
+    For example when have a method like: ==>   return `${this.firstName} ${this.lastName}`;   ==>   In HTML: <p>Hello, {{ fullName }}</p>
+
+11) Using a method in Class and HTML representation. Example:
+      <button>
+        <img [src]="getImagePath"> ==> Add method name
+        <span>{{ selectedUser.name }}</span>
+     </button>
+
+    Method inside class -> get getImagePath() {...some logic}
+
+12) Difference between normal method and method starting with 'get':
+                 - get -                                - normal method -
+    Looks like	A property	                        A function
+    Performance Tip	                                Should be lightweight (auto re-called)	Should be used carefully
+    Use case	For computed values shown in template	For actions (e.g., onClick, events)
+    Call in HTML	{{ fullName }}	                        {{ getFullName() }}  We are using ()
+
+13) Event Liseners/Binding. Syntax is inside () -> then, define the method <button (click)="onSelectUser()" >
+
+14) Signal in Angular. Signal is a way to store and track reactive state in Angular — similar to useState in React or observables, but simpler and faster.
+     - Read value we must use () because signals are functions. => this.selectedUser().avatar
+     - Set Value -> this.selectedUser.set(DUMMY_USERS[index])
+     - Read Signal in the HTML Template: -> <span>{{ selectedUser().name }}</span>
+    
+
+     What's the difference between storing a value in a regular variable/constant (let, const) vs a signal() in Angular?
+     A) Regular Variable (let, const)
+     ✅ Stores data
+     ❌ Not reactive — Angular won’t detect changes automatically
+     ❌ Won’t update the template unless you trigger change detection manually
+
+     B)  Signal (signal()) . Syntax:
+      import { signal } from '@angular/core';
+      count = signal(0);
+      count.set(count() + 1);
+
+      ✅ Stores data
+      ✅ Reactive — Angular automatically updates the UI when value changes
+      ✅ Works well with components, templates, and computed values
