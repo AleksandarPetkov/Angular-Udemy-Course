@@ -127,3 +127,24 @@ single-page apps (SPAs) with reusable components and built-in tools for routing,
       ✅ Stores data
       ✅ Reactive — Angular automatically updates the UI when value changes
       ✅ Works well with components, templates, and computed values
+
+     Use computed instead of method for simple operations when using signals:
+     In Class: getImagePath = computed(() => 'assets/users/' + this.selectedUser().avatar); | In HTML: <img [src]="getImagePath()">
+
+15) How to Define @Input() in Angular. Allows a parent component to pass data to a child component.
+    @Input() is a decorator that allows a child component to receive data from its parent component. Passing data from parent (HTML) → child (Class)
+
+    Example:
+    import { Component, Input } from '@angular/core';
+    export class ChildComponent {
+      @Input() name!: string; // Receives input from parent. What is ! (Exclamation Mark)? Trust me, I’ll assign this value before it’s used. Skip adding undefined 
+    } 
+     
+    In HTML:
+    <app-child [name]="'Angular Developer'"></app-child>
+
+   * Requared and optional Input
+     Using this syntax @Input() name!: string; // Receives input from parent. What is ! (Exclamation Mark)? Trust me, I’ll assign this value before it’s used. Skip adding undefined 
+     does not show error in HTML
+
+     Instead we can use {required: true} insude  ===>  @Input({required: true}) name!: string;
