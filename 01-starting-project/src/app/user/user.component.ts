@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, computed, Input, input } from '@angular/core';
 
 @Component({
   selector: 'app-user',
@@ -8,12 +8,15 @@ import { Component, Input } from '@angular/core';
   styleUrl: './user.component.css'
 })
 export class UserComponent {
-  @Input() avatar!: string;
-  @Input({required: true}) name!: string;
+  // @Input() avatar!: string;
+  // @Input({required: true}) name!: string;
+  avatar = input.required<string>();
+  name = input.required<string>();
 
-  get getImagePath() {
-    return 'assets/users/' + this.avatar;
-  }
+  getImagePath = computed(() => 'assets/users/' + this.avatar());
+  // get getImagePath() {
+  //   return 'assets/users/' + this.avatar();
+  // }
 
   onSelectUser() {
   

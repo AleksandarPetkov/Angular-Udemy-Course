@@ -25,6 +25,17 @@ single-page apps (SPAs) with reusable components and built-in tools for routing,
  Running in Browser
  → The final JavaScript code is served and runs in the browser, like any normal JS app.
 
+ ********  Decorator vs special function   ********  
+   * Decorators are Special annotations prefixed with @. They Add metadata to classes, properties, or methods
+     Angular uses them to understand and process your code.
+     Example: @Component({...}), @Input()
+
+   * Special Functions (Lifecycle Hooks). Regular TypeScript methods 
+     Angular automatically calls them at specific times during component life
+     Example: input(), ngOnChanges()
+
+
+
 4) Components in Angular:
    Component is the building block of an Angular app. Each component controls a part of the UI.
 
@@ -148,3 +159,14 @@ single-page apps (SPAs) with reusable components and built-in tools for routing,
      does not show error in HTML
 
      Instead we can use {required: true} insude  ===>  @Input({required: true}) name!: string;
+
+  *** Using signal input
+      Example: avatar = input<string>();
+      
+      Defines an @Input() using signal-style syntax
+      avatar() is a function you can call to get the value
+      It's reactive — works like signals!
+      
+      - Mark it as requared by using .requared() ==> protected avatar = input.required<string>();
+      
+      Using input signals make our values READ ONLY! Cannot be changed in the class
